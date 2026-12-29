@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Mulish:wght@400;600;700&family=Mukta:wght@400;600;700&family=Poppins:wght@700;800&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HVACBusiness","name":"AS Cooling Point","slogan":"Your Trusted Partner in Cooling Solutions","url":"https://as-cooling-point.vercel.app/","image":"https://as-cooling-point.vercel.app/og.jpg","foundingDate":"2019","areaServed":["Mumbai","Navi Mumbai","Thane","Kalyan","Panvel","Vasai-Virar","Palghar"],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"18:00"},"numberOfEmployees":{"@type":"QuantitativeValue","minValue":28},"founder":{"@type":"Person","name":"Amirullah Ansari"},"telephone":"+918898886684","email":"coolingpoint0621@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Jay Prachi Home, Ground Floor, Plot No. 167/168, Sector 21, Near Yadgar Leather Boutique, Kamothe","addressLocality":"Navi Mumbai","addressRegion":"Maharashtra","addressCountry":"IN"}}
+{"@context":"https://schema.org","@type":"HVACBusiness","name":"AS Cooling Point","slogan":"Your Trusted Partner in Cooling Solutions","url":"https://as-cooling-point.vercel.app/","image":"https://as-cooling-point.vercel.app/og.jpg","foundingDate":"2019","areaServed":["Mumbai","Navi Mumbai","Thane","Kalyan","Panvel","Vasai-Virar","Palghar"],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"18:00"},"numberOfEmployees":{"@type":"QuantitativeValue","minValue":28},"founder":{"@type":"Person","name":"Amirullah Ansari","jobTitle":"Founder and Chairman"},"telephone":"+918898886684","email":"coolingpoint0621@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Jay Prachi Home, Ground Floor, Plot No. 167/168, Sector 21, Near Yadgar Leather Boutique, Kamothe","addressLocality":"Navi Mumbai","addressRegion":"Maharashtra","addressCountry":"IN"}}
 </script>
 <style>
 :root{--navy:#062c59;--deep:#041f41;--blue:#0872c4;--sky:#62d0ff;--ink:#0b2340;--soft:#46586e;--line:#cfdce8;--wa:#25d366}
@@ -141,7 +141,7 @@ nav a{text-decoration:none;font-weight:700;font-size:16px;padding:12px 0}nav a:h
 .lead3 .ic{width:36px;height:36px;margin-bottom:auto;color:var(--blue)}.lead3 li:first-child .ic{color:var(--sky)}
 .lead3 h3{margin-top:22px}.lead3 li:first-child h3{font-size:clamp(26px,3vw,36px)}
 .lead3 a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;color:#075fa5;text-decoration:none}.lead3 a:hover{text-decoration:underline}
-.lead3 a .ic{width:22px;height:22px;margin:0}.lead3 .it{margin:14px 0 6px;padding-top:14px;border-top:1px solid #b5d6ec;font-weight:700}
+.lead3 a .ic{width:22px;height:22px;margin:0}.lead3 li:first-child a{color:#fff}.role1{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #ffffff40}.lead3 .it{margin:14px 0 6px;padding-top:14px;border-top:1px solid #b5d6ec;font-weight:700}
 .crew h3{font-size:24px;margin-top:52px;padding-bottom:14px;border-bottom:2px solid var(--navy)}
 .crew ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px 40px;padding-top:24px}
 .crew b{display:block;font-size:18px;line-height:1.5}.crew span{color:var(--soft)}
@@ -406,7 +406,10 @@ nav a{white-space:nowrap}
 <h2>Meet our team</h2>
 <p class="lead">More than 28 trained, committed employees on the desk and in the field. Meet some of the people who pick up your call and get the job done.</p>
 <ul class="lead3">
-<li><svg class="ic" aria-hidden="true"><use href="#user"/></svg><h3>Amirullah Ansari</h3><p>Founder</p></li>
+<li><svg class="ic" aria-hidden="true"><use href="#user"/></svg><h3>Amirullah Ansari</h3><p class="role1">Founder and Chairman</p>
+<a href="tel:+918898886684"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>88988 86684</a>
+<a data-wa="Hello AS Cooling Point, I have an enquiry about your services."><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+<a href="mailto:amirresq.as137@gmail.com?subject=Service%20enquiry"><svg class="ic" aria-hidden="true"><use href="#ml"/></svg>amirresq.as137<wbr>@gmail.com</a></li>
 <li><svg class="ic" aria-hidden="true"><use href="#it"/></svg><h3>Nafis Ahmed Khan</h3><p>IT Head, managing all IT single-handedly</p><p class="it">Want a website like this for your business? Call or WhatsApp Nafis.</p>
 <a href="tel:+919769574878"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>97695 74878</a>
 <a data-num="919769574878" data-wa="Hello Nafis, I saw the AS Cooling Point website and I would like a website like it."><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
@@ -612,7 +615,7 @@ const T={
 "We work to provide more than cooling equipment support. We strive to deliver comfort, reliability and peace of mind through attentive service and responsible workmanship.":["हमारा काम सिर्फ़ कूलिंग उपकरणों की सेवा तक सीमित नहीं है। हम ध्यानपूर्वक सेवा और ज़िम्मेदार काम से आराम, भरोसा और मन की शांति देने की कोशिश करते हैं।","आमचे काम केवळ कूलिंग उपकरणांच्या सेवेपुरते मर्यादित नाही. लक्षपूर्वक सेवा आणि जबाबदार कामातून आराम, विश्वास आणि मनःशांती देण्याचा आम्ही प्रयत्न करतो."],
 "Meet our team":["हमारी टीम से मिलें","आमच्या टीमला भेटा"],
 "More than 28 trained, committed employees on the desk and in the field. Meet some of the people who pick up your call and get the job done.":["ऑफिस और फील्ड में 28 से ज़्यादा प्रशिक्षित और समर्पित कर्मचारी। मिलिए उनमें से कुछ लोगों से, जो आपका कॉल उठाते हैं और काम पूरा करते हैं।","ऑफिस आणि फील्डमध्ये 28 पेक्षा जास्त प्रशिक्षित आणि समर्पित कर्मचारी. तुमचा कॉल घेणाऱ्या आणि काम पूर्ण करणाऱ्या काही जणांना भेटा."],
-"Founder":["संस्थापक","संस्थापक"],
+"Founder and Chairman":["संस्थापक और अध्यक्ष","संस्थापक आणि अध्यक्ष"],
 "IT Head, managing all IT single-handedly":["IT हेड, पूरे IT की अकेले ज़िम्मेदारी","IT प्रमुख, संपूर्ण IT ची एकहाती जबाबदारी"],
 "Want a website like this for your business? Call or WhatsApp Nafis.":["अपने व्यवसाय के लिए ऐसी वेबसाइट चाहिए? Nafis को कॉल या WhatsApp करें।","तुमच्या व्यवसायासाठी अशी वेबसाइट हवी आहे? Nafis यांना कॉल किंवा WhatsApp करा."],
 "In-house team":["इन-हाउस टीम","इन-हाउस टीम"],
