@@ -116,7 +116,8 @@ nav a{text-decoration:none;font-weight:700;font-size:16px;padding:12px 0}nav a:h
 .lead3 li:first-child{background:var(--navy);color:#fff}
 .lead3 .ic{width:36px;height:36px;margin-bottom:auto;color:var(--blue)}.lead3 li:first-child .ic{color:var(--sky)}
 .lead3 h3{margin-top:22px}.lead3 li:first-child h3{font-size:clamp(26px,3vw,36px)}
-.lead3 a{font-weight:700;color:#075fa5;padding:8px 0;margin-bottom:-8px}
+.lead3 a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;color:#075fa5;text-decoration:none}.lead3 a:hover{text-decoration:underline}
+.lead3 a .ic{width:22px;height:22px;margin:0}.lead3 .it{margin:14px 0 6px;padding-top:14px;border-top:1px solid #b5d6ec;font-weight:700}
 .crew h3{font-size:24px;margin-top:52px;padding-bottom:14px;border-bottom:2px solid var(--navy)}
 .crew ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px;padding-top:24px}
 .crew b{display:block;font-size:18px;line-height:1.5}.crew span{color:var(--soft)}
@@ -141,7 +142,7 @@ form :focus-visible{outline-color:var(--blue);outline-offset:1px}
 form .btn{flex:1 1 200px}.mail{border-color:var(--navy);color:var(--navy)}.mail:hover{background:var(--navy);color:#fff}
 
 footer{background:var(--deep);color:#c6dcf1;padding:32px max(5vw,18px);font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer b{color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer b,footer a{color:#fff}.itf{flex-basis:100%;border-top:1px solid #ffffff2b;padding-top:14px;margin-top:8px}footer a{display:inline-block;padding:6px 0}
 .bar{display:none}
 
 nav a{white-space:nowrap}
@@ -350,7 +351,9 @@ nav a{white-space:nowrap}
 <p class="lead">Trained, experienced and committed. These are the people who pick up your call and get the job done.</p>
 <ul class="lead3">
 <li><svg class="ic" aria-hidden="true"><use href="#user"/></svg><h3>Amirullah Ansari</h3><p>Founder</p></li>
-<li><svg class="ic" aria-hidden="true"><use href="#it"/></svg><h3>Nafis Ahmed Khan</h3><p>IT Head, managing all IT single-handedly</p><a href="tel:+919769574878">97695 74878</a></li>
+<li><svg class="ic" aria-hidden="true"><use href="#it"/></svg><h3>Nafis Ahmed Khan</h3><p>IT Head, managing all IT single-handedly</p><p class="it">Need an IT solution for your business? Contact Nafis directly.</p>
+<a href="tel:+919769574878"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>97695 74878</a>
+<a href="mailto:nafisahmedkhan9@gmail.com?subject=IT%20solution%20enquiry"><svg class="ic" aria-hidden="true"><use href="#ml"/></svg>nafisahmedkhan9<wbr>@gmail.com</a></li>
 </ul>
 <div class="crew">
 <h3>In-house team</h3>
@@ -406,7 +409,8 @@ nav a{white-space:nowrap}
 </div></section>
 </main>
 
-<footer><div class="in"><span><b>AS Cooling Point</b>, your trusted partner in cooling solutions</span><span>Established 2019, Kamothe, Navi Mumbai</span></div></footer>
+<footer><div class="in"><span><b>AS Cooling Point</b>, your trusted partner in cooling solutions</span><span>Established 2019, Kamothe, Navi Mumbai</span>
+<span class="itf">Need an IT solution? Contact Nafis Ahmed Khan: <a href="tel:+919769574878">97695 74878</a> or <a href="mailto:nafisahmedkhan9@gmail.com?subject=IT%20solution%20enquiry">nafisahmedkhan9<wbr>@gmail.com</a></span></div></footer>
 
 <div class="bar">
 <a href="tel:+918898886684"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>Call</a>
