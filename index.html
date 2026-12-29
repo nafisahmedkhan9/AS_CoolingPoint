@@ -54,6 +54,7 @@ nav a{text-decoration:none;font-weight:700;font-size:16px;padding:12px 0}nav a:h
 
 .hero{position:relative;overflow:hidden;background:linear-gradient(200deg,#0a4a8f,var(--navy) 60%);color:#fff;padding-inline:max(5vw,18px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(660px,calc(100vh - 73px))}
+.flake{position:absolute;top:0;color:#a9ddff;opacity:0;pointer-events:none}
 .txt{padding-block:48px;position:relative;z-index:2}
 .txt p{font-size:19px;color:#d5e7f8;margin:20px 0 28px;max-width:46ch}
 .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-weight:700}
@@ -101,17 +102,16 @@ nav a{text-decoration:none;font-weight:700;font-size:16px;padding:12px 0}nav a:h
 .about .lead{color:var(--ink)}.about h3{color:#075fa5;margin-bottom:8px}
 .vals{display:grid;gap:28px}.vals ul{list-style:disc;padding-left:20px}
 
-.lead3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-top:38px}
+.lead3{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:38px}
 .lead3 li{border-radius:18px;padding:28px;background:#e6f4fd;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px}
 .lead3 li:first-child{background:var(--navy);color:#fff}
 .lead3 .ic{width:36px;height:36px;margin-bottom:auto;color:var(--blue)}.lead3 li:first-child .ic{color:var(--sky)}
 .lead3 h3{margin-top:22px}.lead3 li:first-child h3{font-size:clamp(26px,3vw,36px)}
 .lead3 a{font-weight:700;color:#075fa5;padding:8px 0;margin-bottom:-8px}
-.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:48px}
-.crew h3{font-size:24px;padding-bottom:14px;border-bottom:2px solid var(--navy)}
-.crew dl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
-.crew dt{color:var(--soft)}.crew dd{font-weight:700}
-.crew .ext dt{color:var(--ink);font-weight:700}.crew .ext dd{color:var(--soft);font-weight:400}
+.crew h3{font-size:24px;margin-top:52px;padding-bottom:14px;border-bottom:2px solid var(--navy)}
+.crew ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px;padding-top:24px}
+.crew b{display:block;font-size:18px;line-height:1.5}.crew span{color:var(--soft)}
+.crew .role span{display:block;margin-bottom:6px}
 
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:start}
 .ways{margin-top:28px}
@@ -141,12 +141,15 @@ nav a{white-space:nowrap}
  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 16px;flex-direction:column;gap:0}
  nav.open{display:flex}#menu{display:grid}
  .scene{min-height:0;aspect-ratio:1/.86;align-self:center}.remote{bottom:28px}
+ .crew ul{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+ .crew li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .crew b{font-size:17px}.crew .role span{grid-row:span 2;margin:0}.crew .role b{grid-column:2}
  .svc li{grid-template-columns:64px minmax(0,1fr);gap:6px 18px;align-items:start}.svc .badge{grid-row:span 3}
  .four{grid-template-columns:repeat(2,minmax(0,1fr))}
  .logos{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px){
- .hero .in,.why,.about .in,.contact,.crew,.lead3{grid-template-columns:minmax(0,1fr)}
+ .hero .in,.why,.about .in,.contact,.lead3{grid-template-columns:minmax(0,1fr)}
  .hero .in{gap:0;min-height:0}.txt{padding-block:40px 20px}.txt p{font-size:18px;margin:16px 0 24px}
  .scene{min-height:0;aspect-ratio:1/.86}.scene>svg{width:112%}.remote{bottom:28px}
  .lead3 li{min-height:0}
@@ -159,7 +162,27 @@ nav a{white-space:nowrap}
  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:480px){.ways li{gap:12px}.ways a{font-size:15px}.txt .btn{width:100%}.four,.two{grid-template-columns:minmax(0,1fr)}.four{gap:28px}.four li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:18px}.four .ic{grid-row:span 2;margin:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.air path{animation:none}}
+/* Motion: only for visitors who have not asked for reduced motion */
+@media(prefers-reduced-motion:no-preference){
+.txt>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.txt p{animation-delay:.1s}.txt .row{animation-delay:.2s}.txt .facts{animation-delay:.3s}
+.scene>svg{animation:slide 1s cubic-bezier(.2,.7,.2,1) both}.remote{animation:rise .7s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes slide{from{opacity:0;transform:translateX(90px)}}
+.flake{animation:fall var(--d) var(--w) linear infinite}
+@keyframes fall{0%{transform:translate(0,-60px) rotate(0);opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate(-90px,720px) rotate(240deg);opacity:0}}
+.ra{transition:opacity .6s var(--i,0s) ease-out,transform .6s var(--i,0s) cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(30px)}
+.steps .ra::before{transform-origin:0 0;transition:transform .7s calc(var(--i,0s) + .25s) ease-out}.steps .rv::before{transform:scale(0,1)}
+.btn,.logos li,.lead3 li,.badge,.badge .ic,.four .ic,nav a{transition:transform .25s,background .15s,color .15s,box-shadow .25s}
+.btn:active,.bar a:active,.remote button:active{transform:scale(.96)}
+@media(hover:hover){
+.btn:hover{transform:translateY(-2px)}
+.logos li:hover,.lead3 li:hover{transform:translateY(-6px);box-shadow:0 16px 28px -14px #0b234066}
+.svc li:hover .badge{transform:scale(1.08)}.svc li:hover .badge .ic{transform:rotate(-8deg)}
+.four li:hover .ic{transform:translateY(-5px)}
+}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.air path{animation:none!important}.flake{display:none}}
+@media print{.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -180,7 +203,6 @@ nav a{white-space:nowrap}
 <symbol id="wall" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9.700h18M3 14.300h18M9 5v4.700M15 9.700v4.600M9 14.300V19M6 9.700v4.600"/></symbol>
 <symbol id="tap" viewBox="0 0 24 24"><path d="M3 9h10a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H3zM9 9V5M6 5h6M16 18c1 1.300 1.500 2 1.500 2.700a1.500 1.500 0 0 1-3 0c0-.700.500-1.400 1.500-2.700z"/></symbol>
 <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></symbol>
-<symbol id="fin" viewBox="0 0 24 24"><path d="M7 4h10M7 8.500h10M7 4h3.500a4.500 4.500 0 0 1 0 9H7l7.500 7.500"/></symbol>
 <symbol id="it" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.500h6V4M8.500 10l1.200 1.200L12 9M14 10.500h2M8.500 15.500l1.200 1.200 2.300-2.200M14 16h2"/></symbol>
 </defs></svg>
@@ -193,7 +215,7 @@ nav a{white-space:nowrap}
 </div></header>
 
 <main id="main">
-<section class="hero"><div class="in">
+<section class="hero"><div id="snow" aria-hidden="true"></div><div class="in">
 <div class="txt">
 <h1>Complete air conditioning &amp; cooling solutions</h1>
 <p>AS Cooling Point installs, repairs, services and maintains air conditioning, HVAC and refrigeration systems. Your trusted partner in cooling solutions.</p>
@@ -305,21 +327,23 @@ nav a{white-space:nowrap}
 <p class="lead">The people behind AS Cooling Point, in the office and on site.</p>
 <ul class="lead3">
 <li><svg class="ic" aria-hidden="true"><use href="#user"/></svg><h3>Amirullah Ansari</h3><p>Founder</p></li>
-<li><svg class="ic" aria-hidden="true"><use href="#fin"/></svg><h3>Rashid Ahmed Khan</h3><p>Finance</p></li>
 <li><svg class="ic" aria-hidden="true"><use href="#it"/></svg><h3>Nafis Ahmed Khan</h3><p>IT Head, managing all IT single-handedly</p><a href="tel:+919769574878">97695 74878</a></li>
 </ul>
 <div class="crew">
-<div><h3>In-house team</h3><dl>
-<div><dt>Office desk</dt><dd>Mahinder Sir<br>Israrullah Ansari</dd></div>
-<div><dt>Main technicians</dt><dd>Suraj<br>Arman Ansari</dd></div>
-<div><dt>Technicians</dt><dd>Ajeej Bhai<br>Zaheer Bhai</dd></div>
-</dl></div>
-<div class="ext"><h3>External team</h3><dl>
-<div><dt>Salahuddin Khan</dt><dd>All types of carpentry and painting work</dd></div>
-<div><dt>Mama</dt><dd>All fabrication work</dd></div>
-<div><dt>Server</dt><dd>Electrical, painting and civil work</dd></div>
-<div><dt>Abdul Rahim</dt><dd>All types of AC fitting and shifting</dd></div>
-</dl></div>
+<h3>In-house team</h3>
+<ul class="role" style="--n:3">
+<li><span>Office desk</span><b>Mahinder Sir</b><b>Israrullah Ansari</b></li>
+<li><span>Main technicians</span><b>Suraj</b><b>Arman Ansari</b></li>
+<li><span>Technicians</span><b>Ajeej Bhai</b><b>Zaheer Bhai</b></li>
+</ul>
+<h3>External team</h3>
+<ul style="--n:5">
+<li><b>Salahuddin Khan</b><span>All types of carpentry and painting work</span></li>
+<li><b>Mama</b><span>Responsible for all types of fabrication work</span></li>
+<li><b>Sarvar Bhai</b><span>Electrical, painting and civil work</span></li>
+<li><b>Abdul Rahim</b><span>All types of AC fitting and shifting</span></li>
+<li><b>Rashid Ahmed Khan</b><span>Finance</span></li>
+</ul>
 </div>
 </div></section>
 
@@ -397,6 +421,19 @@ const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-
 $('menu').onclick=()=>menu();
 $('nav').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+// Drifting snowflakes: [left %, size, seconds, delay, opacity]
+$('snow').innerHTML=[[6,18,17,-3,.3],[19,28,22,-14,.22],[33,16,15,-8,.35],[46,24,20,-1,.28],[60,18,18,-11,.35],[74,30,24,-18,.25],[88,20,16,-6,.35],[97,26,21,-10,.25]].map(([l,z,d,w,o])=>`<svg class="ic flake" style="left:${l}%;width:${z}px;height:${z}px;--d:${d}s;--w:${w}s;--o:${o}"><use href="#sn"/></svg>`).join('');
+
+// Reveal on scroll: content is only hidden when this script can also show it again
+if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting||e.boundingClientRect.top<0){
+  const t=e.target;io.unobserve(t);t.classList.remove('rv');setTimeout(()=>{t.classList.remove('ra');t.style.removeProperty('--i')},1700)}},{rootMargin:'0px 0px -7% 0px'});
+ for(const t of document.querySelectorAll('.band h2,.band .lead,.svc li,.four li,.logos li,.steps li,.why li,.vals>div,.lead3 li,.crew h3,.crew li,.ways li,form')){
+  if(t.getBoundingClientRect().top<innerHeight)continue;
+  if(t.matches('li'))t.style.setProperty('--i',Math.min(5,[...t.parentNode.children].indexOf(t)%5)*.08+'s');
+  t.classList.add('rv');void t.offsetWidth;t.classList.add('ra');io.observe(t)}
+}
 
 // Hero air conditioner
 $('air').innerHTML=Array.from({length:22},(_,i)=>{const x=130+i*56,p=`<path d="M${x} 284C${x-8} 360 ${x-70} 400 ${x-84} 470S${x-130} 560 ${x-150} 610"/>`;return `<g>${p}${p}</g>`}).join('');
