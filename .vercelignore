@@ -1,0 +1,4 @@
+# Upload only the website, never the source documents
+/*
+!/index.html
+!/vercel.json

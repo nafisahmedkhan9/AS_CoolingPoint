@@ -1,0 +1,9 @@
+# Source documents, not part of the website
+*.pdf
+/image.png
+
+# Copy of the site for drag-and-drop uploads
+/as-cooling-point/
+
+.vercel
+.env*
