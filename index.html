@@ -63,7 +63,9 @@ nav a{text-decoration:none;font-weight:700;font-size:16px;padding:12px 0}nav a:h
 
 .hero{position:relative;overflow:hidden;background:linear-gradient(200deg,#0a4a8f,var(--navy) 60%);color:#fff;padding-inline:max(5vw,18px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(660px,calc(100vh - 73px))}
-.flake{position:absolute;top:0;color:#a9ddff;opacity:0;pointer-events:none}
+/* Snow over the whole page: above the sections, below the header and buttons, never clickable */
+#snow{position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none}
+.flake{position:absolute;top:0;color:#6fbdf0;opacity:0;pointer-events:none}
 .txt{padding-block:48px;position:relative;z-index:2}
 .txt p{font-size:19px;color:#d5e7f8;margin:20px 0 28px;max-width:46ch}
 .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-weight:700}
@@ -214,7 +216,8 @@ nav a{white-space:nowrap}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 @keyframes slide{from{opacity:0;transform:translateX(90px)}}
 .flake{animation:fall var(--d) var(--w) linear infinite}
-@keyframes fall{0%{transform:translate(0,-60px) rotate(0);opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate(-90px,720px) rotate(240deg);opacity:0}}
+@keyframes fall{0%{transform:translate(0,-8vh) rotate(0);opacity:0}8%{opacity:var(--o)}88%{opacity:var(--o)}100%{transform:translate(var(--x),106vh) rotate(var(--r));opacity:0}}
+@media(max-width:760px){.flake:nth-child(2n){display:none}}
 .ra{transition:opacity .6s var(--i,0s) ease-out,transform .6s var(--i,0s) cubic-bezier(.2,.7,.2,1)}
 .rv{opacity:0;transform:translateY(30px)}
 .steps .ra::before{transform-origin:0 0;transition:transform .7s calc(var(--i,0s) + .25s) ease-out}.steps .rv::before{transform:scale(0,1)}
@@ -227,7 +230,7 @@ nav a{white-space:nowrap}
 .four li:hover .ic{transform:translateY(-5px)}
 }}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.air path{animation:none!important}.flake{display:none}}
-@media print{.top,.bar{display:none!important}.rv{opacity:1!important;transform:none!important}}
+@media print{.top,.bar,#snow{display:none!important}.rv{opacity:1!important;transform:none!important}}
 /* Devanagari needs its own faces, more line height and no tight tracking */
 :lang(hi) body,:lang(mr) body{font-family:Mukta,Mulish,system-ui,sans-serif}
 :lang(hi) :is(h1,h2,h3,.fire p),:lang(mr) :is(h1,h2,h3,.fire p){font-family:Poppins,Mukta,sans-serif;font-weight:700;letter-spacing:0;line-height:1.35}
@@ -272,7 +275,7 @@ nav a{white-space:nowrap}
 </div></header>
 
 <main id="main">
-<section class="hero"><div id="snow" aria-hidden="true"></div><div class="in">
+<section class="hero"><div class="in">
 <div class="txt">
 <h1>Complete air conditioning &amp; cooling solutions</h1>
 <p>AC, HVAC and refrigeration installation, repair and servicing, plus all types of facility and maintenance work. Your trusted partner in cooling solutions.</p>
@@ -488,6 +491,8 @@ nav a{white-space:nowrap}
 
 <footer><div class="in"><span><b>AS Cooling Point</b>, your trusted partner in cooling solutions</span><span>Established 2019, Kamothe, Navi Mumbai</span>
 <span class="itf">Want a website like this? Contact Nafis Ahmed Khan: <a href="tel:+919769574878">97695 74878</a>, <a data-num="919769574878" data-wa="Hello Nafis, I saw the AS Cooling Point website and I would like a website like it.">WhatsApp</a> or <a href="mailto:nafisahmedkhan9@gmail.com?subject=Website%20enquiry">nafisahmedkhan9<wbr>@gmail.com</a></span></div></footer>
+
+<div id="snow" aria-hidden="true"></div>
 
 <button class="top" id="top" aria-label="Scroll to top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></button>
 
@@ -779,8 +784,9 @@ for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>setLang(b
 {let saved;try{saved=localStorage.getItem('lang')}catch{}
 setLang(new URLSearchParams(location.search).get('lang')||saved||(navigator.language||'').slice(0,2))}
 
-// Drifting snowflakes: [left %, size, seconds, delay, opacity]
-$('snow').innerHTML=[[6,18,17,-3,.3],[19,28,22,-14,.22],[33,16,15,-8,.35],[46,24,20,-1,.28],[60,18,18,-11,.35],[74,30,24,-18,.25],[88,20,16,-6,.35],[97,26,21,-10,.25]].map(([l,z,d,w,o])=>`<svg class="ic flake" style="left:${l}%;width:${z}px;height:${z}px;--d:${d}s;--w:${w}s;--o:${o}"><use href="#sn"/></svg>`).join('');
+// Snow: spread evenly across the width, with size, speed and drift varied per flake
+$('snow').innerHTML=Array.from({length:26},(_,i)=>{const v=(k,a,b)=>a+(i*k%26)/25*(b-a),d=v(7,13,26);
+ return `<svg class="ic flake" style="left:${(i*11%26)/26*100+1}%;width:${v(5,12,28)}px;height:${v(5,12,28)}px;--d:${d}s;--w:${-d*(i*17%26)/26}s;--o:${v(9,.3,.6)};--x:${v(3,-90,70)}px;--r:${v(19,-220,260)}deg"><use href="#sn"/></svg>`}).join('');
 
 // Reveal on scroll: content is only hidden when this script can also show it again
 if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
