@@ -493,7 +493,8 @@ nav a{white-space:nowrap}
 </main>
 
 <footer><div class="in"><span><b>AS Cooling Point</b>, your trusted partner in cooling solutions</span><span>Established 2019, Kamothe, Navi Mumbai</span>
-<span class="itf">Want a website like this? Contact Nafis Ahmed Khan: <a href="tel:+919769574878">97695 74878</a>, <a data-num="919769574878" data-wa="Hello Nafis, I saw the AS Cooling Point website and I would like a website like it.">WhatsApp</a> or <a href="mailto:nafisahmedkhan9@gmail.com?subject=Website%20enquiry">nafisahmedkhan9<wbr>@gmail.com</a></span></div></footer>
+<span class="itf">Want a website like this? Contact Nafis Ahmed Khan: <a href="tel:+919769574878">97695 74878</a>, <a data-num="919769574878" data-wa="Hello Nafis, I saw the AS Cooling Point website and I would like a website like it.">WhatsApp</a> or <a href="mailto:nafisahmedkhan9@gmail.com?subject=Website%20enquiry">nafisahmedkhan9<wbr>@gmail.com</a></span>
+<span id="ganote" hidden>We use Google Analytics cookies to see how this website is used. What you type in our forms is not sent to Google Analytics.</span></div></footer>
 
 <div id="snow" aria-hidden="true"></div>
 
@@ -508,10 +509,12 @@ nav a{white-space:nowrap}
 <script>
 {
 const WHATSAPP='918291765824', EMAIL='coolingpoint0621@gmail.com';
+const GA_ID='G-N7HRKRJMP1'; // Google Analytics 4 Measurement ID, like G-XXXXXXXXXX. Empty = off
 const $=id=>document.getElementById(id);
 
 // Translations: English text -> [Hindi, Marathi]
 const T={
+"We use Google Analytics cookies to see how this website is used. What you type in our forms is not sent to Google Analytics.":["यह वेबसाइट कैसे इस्तेमाल होती है, यह जानने के लिए हम Google Analytics कुकीज़ का उपयोग करते हैं। फ़ॉर्म में लिखी आपकी जानकारी Google Analytics को नहीं भेजी जाती।","ही वेबसाइट कशी वापरली जाते हे समजण्यासाठी आम्ही Google Analytics कुकीज वापरतो. फॉर्ममध्ये लिहिलेली तुमची माहिती Google Analytics ला पाठवली जात नाही."],
 "Mumbai, Navi Mumbai, Thane, Kalyan, Panvel, Vasai-Virar, Palghar and nearby areas":["मुंबई, नवी मुंबई, ठाणे, कल्याण, पनवेल, वसई-विरार, पालघर और आसपास के इलाके","मुंबई, नवी मुंबई, ठाणे, कल्याण, पनवेल, वसई-विरार, पालघर आणि आसपासचा परिसर"],
 "Areas we serve":["हमारे सेवा क्षेत्र","आमची सेवा क्षेत्रे"],
 "Serving Mumbai, Navi Mumbai, Thane and Palghar":["मुंबई, नवी मुंबई, ठाणे और पालघर में सेवा","मुंबई, नवी मुंबई, ठाणे आणि पालघरमध्ये सेवा"],
@@ -768,6 +771,44 @@ const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-
 $('menu').onclick=()=>menu();
 $('nav').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+// Google Analytics: page visits and engagement time are automatic; this adds clicks and time per section.
+// Must stay above the language code, so that button names are recorded in English.
+if(/^G-[A-Z0-9]+$/.test(GA_ID)&&!/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)){
+ window.dataLayer=window.dataLayer||[];
+ const gtag=function(){dataLayer.push(arguments)};
+ gtag('js',new Date());gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+ const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.append(g);
+ $('ganote').hidden=false;
+ const names=new Map([...document.querySelectorAll('a,button,.stars input')].map(e=>[e,(e.dataset.about||e.getAttribute('aria-label')||e.textContent).replace(/\s+/g,' ').trim().slice(0,100)]));
+ const part=e=>{const s=e.closest('section,header,footer,.bar');return !s?'page':s.id||({hero:'home',fac:'facility',dark:'how we work',fire:'motivation',bar:'bottom bar'})[[...s.classList].pop()]||s.localName};
+ const kind=e=>{const h=e.getAttribute('href')||'';
+  if(e.id==='sendwa'||e.id==='sendml')return 'service_request_send';
+  if(e.id==='sendfb')return 'feedback_send';
+  if(/9769574878|nafisahmedkhan9/.test(h))return 'website_enquiry_click';
+  if(h.startsWith('tel:'))return 'call_click';
+  if(h.startsWith('mailto:'))return 'email_click';
+  if(h.startsWith('https://wa.me/'))return 'whatsapp_click';
+  if(h.includes('google.com/maps'))return 'map_click';
+  if(h==='#f')return 'schedule_click';
+  if(h[0]==='#')return 'menu_click';
+  return e.matches('.copy')?'copy_click':e.matches('.lang button')?'language_click':'button_click'};
+ const click=ev=>{const e=ev.target.closest&&ev.target.closest('a,button,.stars input');if(!e)return;
+  if(ev.type==='click'||ev.button===1){const d={button:names.get(e),section:part(e)};
+   if(kind(e)==='service_request_send')d.service=$('service').value||'Not chosen';
+   gtag('event',kind(e),d)}
+  // These links carry what the visitor typed. Google's own click tracking must never see them; the link still opens.
+  if(/^send(wa|ml|fb)$/.test(e.id))ev.stopImmediatePropagation()};
+ addEventListener('click',click,true);addEventListener('auxclick',click,true);
+ // Time per section: the section crossing the middle of the screen, counted only while the tab is visible
+ if('IntersectionObserver' in window){
+  let now=null,since=0;
+  const flush=()=>{const sec=Math.min(600,Math.round((performance.now()-since)/1000));if(now&&sec>=2)gtag('event','section_time',{section:part(now),seconds:sec});since=performance.now()};
+  const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target!==now){if(!document.hidden)flush();now=e.target;since=performance.now()}},{rootMargin:'-50% 0px -50% 0px'});
+  for(const s of document.querySelectorAll('section,footer'))so.observe(s);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else since=performance.now()});
+ }
+}
 
 // Language: ?lang=hi or ?lang=mr in the link wins, then the last choice, then the browser's first language
 const texts=[],labels=[];
